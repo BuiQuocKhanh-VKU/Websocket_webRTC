@@ -1,0 +1,13 @@
+services:
+  web:
+    image: node:18-alpine
+    container_name: websocket_webRTC
+    working_dir: /src/app 
+    command: sh -c "yarn install && yarn dev"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/src/app         # map THƯ MỤC DỰ ÁN (host) -> src/app (container)
+      - /src/app/node_modules  # tạo mount rỗng để node_modules nằm trong container
+    environment:
+      - NODE_ENV=development

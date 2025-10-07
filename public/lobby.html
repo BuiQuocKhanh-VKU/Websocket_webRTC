@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+   <head>
+      <meta charset="utf-8" />
+      <title>Lobby</title>
+      <style>
+         body {
+            font-family: system-ui;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 320px;
+            margin: 40px auto;
+         }
+         h1 {
+            color: rgb(71 148 243);
+            font-size: 40px;
+            flex-direction: row;
+         }
+         input,
+         button {
+            padding: 8px;
+            font-size: 16px;
+            border-radius: 16px;
+         }
+         #create {
+            background-color: rgb(23 179 222);
+            color: white;
+         }
+         #join {
+            background-color: rgb(2 203 173);
+            color: white;
+         }
+      </style>
+   </head>
+   <body>
+      <h1>WEBSOCKET SIMULATION</h1>
+      <h2>Khanh's gg Mệt</h2>
+      <input id="name" placeholder="Your name" />
+      <input id="room" placeholder="Room ID (vd: abc123)" />
+      <div style="display: flex; gap: 8px">
+         <button id="create">Creating a room</button>
+         <button id="join">Entering roomId</button>
+      </div>
+
+      <script>
+         const nameInp = document.getElementById("name");
+         const roomInp = document.getElementById("room");
+         const createBtn = document.getElementById("create");
+         const joinBtn = document.getElementById("join");
+
+         function go(roomId) {
+            const name = encodeURIComponent(nameInp.value.trim() || "Anonymous");
+            const room = encodeURIComponent(roomId);
+            // Go to meeting page with name & room
+            window.location.href = `/meeting.html?name=${name}&room=${room}`;
+         }
+
+         createBtn.onclick = () => {
+            const roomId = Math.random().toString(36).slice(2, 8);
+            go(roomId);
+         };
+
+         joinBtn.onclick = () => {
+            const roomId = roomInp.value.trim();
+            if (!roomId) return alert("Enter room ID first!");
+            go(roomId);
+         };
+      </script>
+   </body>
+</html>
